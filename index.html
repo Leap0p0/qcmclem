@@ -3,408 +3,1042 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#16181c">
-  <title>CEJM · Le droit des échanges numériques</title>
+  <title>Négo-vente : mix marketing, SWOT, PESTEL et RCC</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #16181c;
-      --panel: #22252b;
-      --line: #3e434d;
-      --text: #f8f6ef;
-      --muted: #c3c8d2;
-      --accent: #d6f6a0;
-      --bad: #ffacab;
-      font: 100%/1.55 system-ui, sans-serif;
+      --ink: #eef4ff;
+      --muted: #94a3b8;
+      --night: #060914;
+      --surface: #0e1626;
+      --surface-2: #131e31;
+      --blue: #67e8f9;
+      --blue-dark: #164e63;
+      --amber: #fbbf24;
+      --red: #fb7185;
+      --line: rgba(148, 163, 184, .2);
+      --shadow: 0 28px 80px rgba(0, 0, 0, .48);
     }
 
     * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(8, 145, 178, .2), transparent 28rem),
+        radial-gradient(circle at 88% 88%, rgba(245, 158, 11, .12), transparent 30rem),
+        linear-gradient(145deg, #050812 0%, #09101d 55%, #070b14 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+
+    .shell { position: relative; width: min(920px, 100%); }
+
+    header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      color: var(--blue);
+      font-size: .76rem;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 680px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.85rem, 4vw, 3.15rem);
+      line-height: 1;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    .lives {
+      flex: 0 0 auto;
+      min-width: 128px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(14, 22, 38, .78);
+      box-shadow: inset 0 1px rgba(255,255,255,.04);
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .lives span { display: block; color: var(--muted); font-size: .72rem; font-weight: 700; text-transform: uppercase; }
+    #hearts { margin-top: 3px; color: var(--red); font-size: 1.25rem; letter-spacing: .08em; text-shadow: 0 0 16px rgba(251,113,133,.35); }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(14, 22, 38, .94);
+      box-shadow: var(--shadow), inset 0 1px rgba(255,255,255,.045);
+      backdrop-filter: blur(18px);
+    }
+
+    .progress-track { height: 7px; background: #1d293d; }
+    #progress { width: 0; height: 100%; background: linear-gradient(90deg, #0891b2, var(--blue), var(--amber)); box-shadow: 0 0 20px rgba(103,232,249,.38); transition: width .4s ease; }
+    main { padding: clamp(24px, 5vw, 52px); }
+
+    .quiz-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+    .meta { flex-wrap: wrap; flex: 1; display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: .84rem; font-weight: 700; }
+    #category { color: var(--blue); text-transform: uppercase; letter-spacing: .08em; }
+
+    .back-button {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--blue);
+      padding: 9px 13px;
+      font: inherit;
+      font-size: .78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .back-button:hover { border-color: rgba(103,232,249,.6); background: #17283b; }
+
+    #question {
+      margin: 0 0 25px;
+      min-height: 3.1em;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      line-height: 1.35;
+    }
+    .blank {
+      display: inline-block;
+      min-width: 4.5em;
+      border-bottom: 3px solid var(--amber);
+      color: var(--amber);
+      text-align: center;
+      line-height: 1.05;
+      text-shadow: 0 0 18px rgba(251,191,36,.28);
+    }
+
+    #qcmAnswers { display: grid; gap: 12px; }
+    #qcmAnswers[hidden] { display: none; }
+    .answer-choice {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-2);
+      color: var(--ink);
+      padding: 16px 18px;
+      text-align: left;
+      font: inherit;
+      font-weight: 650;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .answer-choice:hover:not(:disabled) { transform: translateY(-2px); border-color: rgba(103,232,249,.65); background: #17283b; }
+    .answer-choice.wrong { border-color: rgba(251,113,133,.62); background: rgba(127,29,29,.3); color: #fda4af; text-decoration: line-through; animation: shake .28s ease; }
+    .answer-choice.correct { border-color: rgba(103,232,249,.7); background: rgba(8,145,178,.2); color: #a5f3fc; }
+    .primary {
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0e7490, #0891b2);
+      color: #ecfeff;
+      padding: 14px 22px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(8,145,178,.22);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .primary:hover { transform: translateY(-2px); filter: brightness(1.13); }
+    .back-button:focus-visible, .answer-choice:focus-visible, .primary:focus-visible, .secondary:focus-visible, .quiz-choice:focus-visible {
+      outline: 3px solid rgba(251,191,36,.42);
+      outline-offset: 3px;
+    }
+
+    #feedback { min-height: 25px; margin: 20px 0 0; color: var(--muted); font-weight: 700; }
+    #feedback.bad { color: var(--red); }
+    #feedback.good { color: var(--blue); }
+
+    .overlay { display: none; min-height: 420px; padding: 42px 26px; text-align: center; place-items: center; }
+    .overlay.show { display: grid; }
+    .overlay-inner { max-width: 550px; }
+    .result-icon { font-size: 3.1rem; }
+    .overlay h2 { margin: 12px 0 10px; font-family: Georgia, serif; font-size: clamp(2rem, 5vw, 3.2rem); }
+    .overlay p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+    .primary { margin-top: 14px; border-radius: 999px; }
+    .secondary {
+      margin: 10px 5px 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--blue);
+      padding: 13px 22px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .secondary:hover { border-color: rgba(103,232,249,.6); background: rgba(103,232,249,.07); }
+
+    .quiz-menu { display: none; padding: clamp(24px, 5vw, 48px); }
+    .quiz-menu.show { display: block; }
+    .quiz-menu h2 { margin: 0 0 8px; font-family: Georgia, serif; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    .quiz-menu > p { margin: 0 0 26px; color: var(--muted); line-height: 1.5; }
+    .quiz-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .quiz-choice {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface-2);
+      padding: 21px 18px;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .quiz-choice::after { content: ""; position: absolute; inset: auto -25px -45px auto; width: 100px; height: 100px; border-radius: 50%; background: rgba(103,232,249,.055); }
+    .quiz-choice:hover { transform: translateY(-3px); border-color: rgba(103,232,249,.62); background: #17283b; }
+    .quiz-number { display: block; margin-bottom: 10px; color: var(--amber); font-size: .74rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .quiz-choice strong { display: block; min-height: 2.6em; font-family: Georgia, serif; font-size: 1.22rem; line-height: 1.25; }
+    .quiz-choice small { display: block; margin-top: 14px; color: var(--muted); font-weight: 650; }
+    footer { margin-top: 14px; color: var(--muted); text-align: center; font-size: .78rem; }
+
+    @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    @media (max-width: 650px) {
+      header { align-items: center; }
+      .lives { min-width: 105px; padding-inline: 10px; }
+      main { padding: 24px 18px 28px; }
+      .quiz-list { grid-template-columns: 1fr; }
+      .quiz-choice strong { min-height: auto; }
+      .quiz-toolbar { align-items: flex-start; flex-direction: column; }
+      .meta { align-self: stretch; }
+    }
+    @media (max-width: 430px) {
+      header { align-items: flex-start; flex-direction: column; }
+      .lives { align-self: flex-end; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
     [hidden] { display: none !important; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    h1, h2, h3, p { margin: 0; }
-    h1, h2 { line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; }
-    h1 { font-size: clamp(2.5rem, 8vw, 5rem); max-width: 14ch; margin-block: .45rem .9rem; }
-    h2 { font-size: clamp(1.9rem, 5vw, 2.65rem); margin-bottom: .8rem; }
-    h3 { font-size: 1.08rem; }
-    a { color: var(--accent); text-underline-offset: .2em; }
-    button, summary { cursor: pointer; }
-    button { font: inherit; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    section { scroll-margin-top: 4.75rem; }
-    .wrap { width: min(100%, 53rem); margin-inline: auto; padding-inline: clamp(1rem, 4.5vw, 2rem); }
-    nav { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
-    .nav-inner { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; padding-block: .55rem; }
-    .nav-inner a { display: grid; place-items: center; min-height: 2.75rem; border-radius: .65rem; background: var(--panel); color: var(--text); font-weight: 700; text-decoration: none; }
-    .nav-inner a[aria-current] { background: var(--accent); color: #222d13; }
-    header { padding-block: clamp(2rem, 8vw, 4.5rem) 1.75rem; }
-    .eyebrow { color: var(--accent); font-size: .875rem; font-weight: 750; }
-    .intro { max-width: 42ch; color: var(--muted); }
-    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 0 0 2.3rem; }
-    .facts div { border-top: 1px solid var(--accent); padding: .65rem .15rem 0; }
-    .facts dt { color: var(--accent); font-size: clamp(1.08rem, 5vw, 1.65rem); font-weight: 800; white-space: nowrap; }
-    .facts dd { margin: .15rem 0 0; color: var(--muted); font-size: .875rem; line-height: 1.3; }
-    .course-list, .quiz-list, #qcmAnswers { display: grid; gap: .65rem; }
-    details, .game-card, .quiz-choice { background: var(--panel); border: 1px solid var(--line); border-radius: .9rem; }
-    summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .9rem 1rem; font-weight: 750; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--accent); font-size: 1.25rem; line-height: 1; }
-    details[open] > summary::after { content: "−"; }
-    .lesson { margin-inline: 1rem; padding-block: .8rem 1rem; border-top: 1px solid var(--line); }
-    .lesson ul, .lesson ol, .sources ul { padding-left: 1.2rem; margin: .15rem 0 .9rem; }
-    .lesson h3 + ol { margin-top: .45rem; }
-    li + li { margin-top: .5rem; }
-    .example { padding: .65rem .8rem; border-left: 2px solid var(--accent); background: var(--bg); margin-bottom: .6rem; }
-    main { padding-bottom: 2.5rem; }
-    #qcm, .sources { margin-top: 2.25rem; }
-    #quizMenu p { margin-bottom: .9rem; }
-    .quiz-choice { display: grid; gap: .2rem; align-content: center; min-height: 4.5rem; padding: .85rem 1rem; color: var(--text); text-align: left; }
-    .quiz-choice span, .meta { color: var(--muted); font-size: .875rem; }
-    .game-card { padding: clamp(.9rem, 4vw, 1.5rem); }
-    .game-top, .meta, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
-    .game-top, .meta { justify-content: space-between; }
-    .meta { margin-top: .7rem; }
-    .meta strong { color: var(--accent); }
-    .heart, .bad { color: var(--bad); }
-    progress { display: block; width: 100%; height: .55rem; margin-block: .65rem 1rem; border: 0; border-radius: 1rem; overflow: hidden; background: var(--bg); accent-color: var(--accent); }
-    progress::-webkit-progress-bar { background: var(--bg); }
-    progress::-webkit-progress-value { background: var(--accent); }
-    progress::-moz-progress-bar { background: var(--accent); }
-    #question { margin-bottom: 1rem; font-size: clamp(1.2rem, 4.5vw, 1.65rem); line-height: 1.3; }
-    .blank { color: var(--accent); border-bottom: 2px solid currentColor; padding-inline: .6em; white-space: nowrap; }
-    .answer-choice, .primary, .secondary { min-height: 2.75rem; padding: .6rem .85rem; border: 1px solid var(--line); border-radius: .65rem; font-weight: 700; }
-    .answer-choice { min-height: 3rem; background: var(--bg); color: var(--text); text-align: left; }
-    .answer-choice:disabled { cursor: default; }
-    .answer-choice.wrong { border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
-    .answer-choice.correct, .good { color: var(--accent); }
-    .answer-choice.correct { border-color: var(--accent); }
-    .primary { border-color: var(--accent); background: var(--accent); color: #222d13; }
-    .secondary { background: var(--bg); color: var(--accent); }
-    .secondary:hover, .quiz-choice:hover, .answer-choice:hover:not(:disabled) { border-color: var(--accent); }
-    #feedback:not(:empty), #resultText { margin-block: .85rem; }
-    .sources ul { margin-inline: 1rem; color: var(--muted); }
-    @media (min-width: 40rem) {
-      .quiz-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .facts { gap: 1rem; }
+    .source { color: var(--muted); font-size: .76rem; overflow-wrap: anywhere; }
+    #feedback { line-height: 1.65; min-height: 1.5em; }
+    .quiz-choice strong { min-height: 0; }
+    .quiz-choice small { line-height: 1.5; }
+    #nextQuestion { margin-top: 12px; }
+    .quiz-entry { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .quiz-entry .quiz-choice { flex: 1; font: inherit; }
+    .course-link { padding: 11px 14px; border: 1px solid var(--line); border-radius: 11px; background: rgba(103,232,249,.04); color: var(--blue); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; text-align: left; }
+    .course-link:hover { background: rgba(103,232,249,.12); border-color: var(--blue); }
+    .course-link:focus-visible, .course-nav button:focus-visible, #courseJump:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+    .course-view { padding: clamp(24px, 5vw, 48px); }
+    .course-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+    #courseJump { max-width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: .82rem; }
+    #courseTitle { margin: 10px 0 16px; font: bold clamp(1.8rem, 4vw, 2.6rem)/1.15 Georgia, serif; text-wrap: balance; }
+    .course-intro { color: #cbd5e1; line-height: 1.8; margin-bottom: 25px; }
+    .course-block { padding: 21px 0; border-top: 1px solid var(--line); }
+    .course-block h3 { margin: 0 0 12px; color: var(--blue); font-size: 1rem; }
+    .course-block p, .course-block li { color: #cbd5e1; line-height: 1.85; font-size: .94rem; }
+    .course-block p { margin: 8px 0 0; }
+    .course-block ul { margin: 0; padding-left: 22px; }
+    .course-block li + li { margin-top: 8px; }
+    .course-block strong, .course-callout strong { color: var(--ink); }
+    .course-callout { margin: 18px 0; padding: 18px 20px; border: 1px solid rgba(103,232,249,.25); border-left: 3px solid var(--blue); border-radius: 12px; background: rgba(8,145,178,.08); line-height: 1.8; color: #cbd5e1; overflow-wrap: anywhere; }
+    .course-callout h3 { margin: 0 0 8px; color: var(--blue); font-size: .87rem; }
+    .course-callout p { margin: 0; font-size: .93rem; }
+    .course-callout.warning { border-color: rgba(251,191,36,.25); border-left-color: var(--amber); background: rgba(251,191,36,.04); }
+    .course-callout.warning h3 { color: var(--amber); }
+    .course-sources { font-size: .74rem; line-height: 1.8; color: var(--muted); margin-top: 23px; overflow-wrap: anywhere; }
+    .course-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 20px; margin-top: 24px; border-top: 1px solid var(--line); }
+    .course-nav .secondary, .course-nav .primary { margin: 0; }
+    .course-nav button:disabled { opacity: .35; cursor: default; }
+    @media(max-width:650px) { .course-toolbar { align-items: stretch; flex-direction: column; } .course-nav .primary { width: 100%; order: -1; } .course-nav .secondary { padding: 12px; font-size: .8rem; } }
+    /* Ajouts propres à cette page */
+    body { grid-template-columns: minmax(0, 1fr); }
+    .shell { min-width: 0; }
+    #courseTitle:focus { outline: none; }
+    .step { margin-top: 30px; }
+    .step > h3 { margin: 0 0 12px; font-size: 1.02rem; color: var(--amber); }
+    .quiz-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quiz-choice { font: inherit; }
+    .quiz-choice.wide { grid-column: 1 / -1; }
+    .table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; min-width: 540px; border-collapse: collapse; font-size: .9rem; line-height: 1.6; color: #cbd5e1; }
+    th, td { padding: 11px 13px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { color: var(--ink); background: var(--surface-2); }
+    tr:last-child td { border-bottom: 0; }
+    .swot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .swot > div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: #cbd5e1; }
+    .swot h4 { margin: 0 0 8px; color: var(--ink); font-size: .93rem; }
+    .swot .plus { border-top: 3px solid var(--blue); }
+    .swot .minus { border-top: 3px solid var(--amber); }
+    .swot ul { padding-left: 18px; }
+    .course-block ol { margin: 0; padding-left: 22px; }
+    details.fix { margin-top: 14px; border: 1px solid rgba(103,232,249,.3); border-radius: 12px; padding: 0 16px; background: rgba(8,145,178,.06); }
+    details.fix summary { padding: 14px 0; color: var(--blue); font-weight: 800; cursor: pointer; }
+    details.fix summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+    details.fix[open] { padding-bottom: 16px; }
+    .pts { color: var(--amber); font-weight: 700; white-space: nowrap; }
+    @media (max-width: 650px) { .quiz-list, .swot { grid-template-columns: minmax(0, 1fr); } .quiz-choice.wide { grid-column: auto; } }
+    @media print {
+      :root { color-scheme: light; --ink: #111; --muted: #444; --blue: #0e5a6d; --amber: #7a4b00; --surface-2: #fff; --line: #bbb; }
+      body, .card { background: #fff; box-shadow: none; display: block; }
+      body::before, .course-toolbar, .course-nav, .progress-track, header, footer { display: none !important; }
+      .course-block p, .course-block li, .course-intro, .course-callout, .swot > div, table { color: #111; }
+      .course-view { padding: 0; }
+      .swot > div, .course-callout, tr { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <nav aria-label="Révision">
-    <div class="wrap nav-inner">
-      <a href="#cours" aria-current="location">Fiche de cours</a>
-      <a href="#qcm">QCM</a>
-    </div>
-  </nav>
-  <main class="wrap">
+  <div class="shell">
     <header>
-      <p class="eyebrow">CEJM · Thème 4 · Chapitre 5</p>
-      <h1>Le droit des échanges numériques</h1>
-      <p class="intro">Preuve électronique, contrat en ligne et prestations numériques entre professionnels.</p>
+      <div>
+        <p class="eyebrow">BTS NDRC • Négociation-vente</p>
+        <h1>Mix marketing, SWOT, PESTEL et méthode RCC</h1>
+      </div>
+      <div class="lives" aria-live="polite" hidden>
+        <span>Vies restantes</span>
+        <div id="hearts" aria-label="3 vies">♥ ♥ ♥</div>
+      </div>
     </header>
 
-    <dl class="facts">
-      <div><dt>14 jours</dt><dd>pour se rétracter en principe</dd></div>
-      <div><dt>Dès 120 €</dt><dd>pour l’archivage obligatoire</dd></div>
-      <div><dt>10 ans</dt><dd>de conservation du contrat</dd></div>
-    </dl>
+    <section class="card">
+      <div class="progress-track"><div id="progress"></div></div>
 
-    <section id="cours" aria-labelledby="course-title">
-      <h2 id="course-title">Fiche de cours</h2>
-      <div class="course-list">
-        <details open>
-          <summary>La preuve électronique</summary>
-          <div class="lesson">
-            <ul>
-              <li><strong>Dématérialisation.</strong> Remplacer un document papier par un document numérique. D’après l’article 1366 du Code civil, l’écrit électronique a la même force probante que le papier si son auteur est identifiable et si son intégrité est garantie lors de sa création et de sa conservation.</li>
-              <li><strong>Signature électronique.</strong> Elle identifie le signataire et manifeste son consentement. La signature électronique qualifiée bénéficie d’une présomption de fiabilité (article 1367 et son décret d’application). La non-répudiation désigne la possibilité d’attribuer la signature à son auteur si celui-ci la conteste.</li>
-              <li><strong>Actes de commerce.</strong> À l’égard des commerçants, la preuve est en principe libre (article L. 110-3 du Code de commerce). Un e-mail non signé peut servir de preuve.</li>
-              <li><strong>Lettre recommandée électronique (LRE).</strong> Avec un service conforme, elle a la même valeur qu’un recommandé papier. Le destinataire non professionnel doit avoir donné son accord préalable. À compter du lendemain de la notification, le destinataire a 15 jours pour accepter ou refuser l’envoi.</li>
-              <li><strong>Archivage numérique.</strong> La norme NF Z42-013 encadre la conservation des documents pour préserver leur intégrité et leur valeur probante.</li>
-            </ul>
-            <button class="secondary" type="button" data-quiz="0">Faire le quiz sur la preuve</button>
-          </div>
-        </details>
-        <details>
-          <summary>Informer et protéger le cyberacheteur</summary>
-          <div class="lesson">
-            <ul>
-              <li><strong>Commerce électronique.</strong> La loi du 21 juin 2004 pour la confiance dans l’économie numérique encadre cette activité. L’achat en ligne se fait à distance, sans rencontre physique.</li>
-              <li><strong>Information avant la commande.</strong> Le consommateur doit connaître l’identité du vendeur, les caractéristiques essentielles, le prix total, la livraison et les conditions de rétractation. Les moyens de paiement et restrictions de livraison apparaissent dès le début de la commande. Les conditions générales de vente (CGV) ont valeur contractuelle lorsqu’elles ont été communiquées et acceptées.</li>
-              <li><strong>RGPD.</strong> Une adresse e-mail professionnelle nominative est une donnée personnelle. Pour un compte client, seules les données nécessaires à la finalité poursuivie doivent être collectées.</li>
-              <li><strong>Cookies et newsletter.</strong> Les traceurs soumis au consentement nécessitent un choix préalable. La CNIL recommande généralement de conserver ce choix, accord ou refus, pendant 6 mois. Pour une newsletter commerciale destinée à des prospects particuliers, l’accord préalable (opt-in) est la règle.</li>
-            </ul>
-            <button class="secondary" type="button" data-quiz="1">Faire le quiz sur le cyberacheteur</button>
-          </div>
-        </details>
-        <details>
-          <summary>Conclure, archiver et se rétracter</summary>
-          <div class="lesson">
-            <h3>Les étapes de la commande</h3>
-            <ol>
-              <li><strong>Vérifier et corriger.</strong> L’acheteur vérifie le détail et le prix total de sa commande et corrige ses éventuelles erreurs.</li>
-              <li><strong>Confirmer.</strong> Le second clic donne l’accord définitif. Le bouton indique clairement l’obligation de payer.</li>
-              <li><strong>Recevoir la confirmation.</strong> Le vendeur accuse réception par voie électronique sans délai injustifié.</li>
-            </ol>
-            <ul>
-              <li><strong>Archivage.</strong> Dès 120 €, le vendeur conserve le contrat électronique du consommateur et lui donne accès sur demande. Le délai est de 10 ans à partir de la conclusion si l’exécution est immédiate, ou de la livraison ou de l’exécution si elle est différée.</li>
-              <li><strong>Rétractation.</strong> En principe, le consommateur a 14 jours pour se rétracter, à compter du lendemain de la réception pour un bien ou de la conclusion pour un service. Après notification, il a 14 jours pour renvoyer le bien. La vente à domicile ouvre aussi en principe ce droit. Certains achats font exception, par exemple les biens personnalisés.</li>
-              <li><strong>Frais de retour.</strong> Ils sont généralement à la charge du consommateur si le vendeur l’en a informé, sauf si le vendeur les prend en charge.</li>
-            </ul>
-            <p class="example"><strong>Cas Mademoiselle bio.</strong> Dans l’exemple du QCM, le vendeur prend en charge les frais de retour.</p>
-            <button class="secondary" type="button" data-quiz="2">Faire le quiz sur le contrat</button>
-          </div>
-        </details>
-        <details>
-          <summary>Les prestations numériques entre pros</summary>
-          <div class="lesson">
-            <ul>
-              <li><strong>Objet du contrat.</strong> Les parties définissent le service fourni (hébergement, location d’un logiciel, maintenance), le prix, la durée et leurs obligations.</li>
-              <li><strong>Réversibilité.</strong> Cette clause organise la récupération des données ou le transfert du service en fin de contrat. Le client peut reprendre le service ou le confier à un autre prestataire. La clause peut prévoir une assistance au transfert.</li>
-              <li><strong>Confidentialité.</strong> Cette clause protège les informations échangées pendant la prestation.</li>
-            </ul>
-            <p class="example"><strong>Cas OVH.</strong> OVH héberge le site et la clause qui précise son rôle le distingue du concepteur. Le client doit publier des contenus licites et disposer des droits de propriété intellectuelle nécessaires. Dans les conditions étudiées, les contenus sont supprimés à l’arrêt du service.</p>
-            <p class="example"><strong>Cas QuiDitMiam!</strong> GOA SOFT assure la location et la maintenance de l’application pour Régal et Saveurs. L’article 8 impose la confidentialité aux deux parties.</p>
-            <button class="secondary" type="button" data-quiz="3">Faire le quiz sur les prestations</button>
-          </div>
-        </details>
-      </div>
-    </section>
+      <div id="quizMenu" class="quiz-menu show">
+        <h2>Prépare ton IE</h2>
+        <p>Suis les quatre étapes dans l’ordre. Si tu as peu de temps, lis le résumé puis fais l’exercice.</p>
 
-    <section id="qcm" aria-labelledby="qcm-title">
-      <h2 id="qcm-title" tabindex="-1">QCM</h2>
-      <div id="quizMenu">
-        <p class="intro">Complète les phrases. Tu as 3 vies et chaque erreur coûte une vie.</p>
-        <div class="quiz-list">
-          <button class="quiz-choice" type="button" data-quiz="0"><strong>La preuve électronique</strong><span>10 questions</span></button>
-          <button class="quiz-choice" type="button" data-quiz="1"><strong>Informer et protéger le cyberacheteur</strong><span>10 questions</span></button>
-          <button class="quiz-choice" type="button" data-quiz="2"><strong>Conclure, archiver et se rétracter</strong><span>10 questions</span></button>
-          <button class="quiz-choice" type="button" data-quiz="3"><strong>Les prestations numériques entre pros</strong><span>10 questions</span></button>
-        </div>
+        <section class="step">
+          <h3>1. Lire le cours</h3>
+          <div class="quiz-list">
+            <button class="quiz-choice" type="button" data-page="0"><strong>Le mix marketing</strong><small>Les 5P et leur cohérence</small></button>
+            <button class="quiz-choice" type="button" data-page="1"><strong>Le PESTEL</strong><small>Les 6 facteurs de l’environnement</small></button>
+            <button class="quiz-choice" type="button" data-page="2"><strong>Le SWOT</strong><small>Interne, externe et recommandations</small></button>
+            <button class="quiz-choice" type="button" data-page="3"><strong>Relier les trois outils</strong><small>Choisir le bon outil et rédiger sa réponse</small></button>
+            <button class="quiz-choice wide" type="button" data-page="4"><strong>La méthode RCC</strong><small>Traiter les objections du client : reformuler, creuser, convaincre</small></button>
+          </div>
+        </section>
+        <section class="step">
+          <h3>2. Retenir l’essentiel</h3>
+          <div class="quiz-list">
+            <button class="quiz-choice wide" type="button" data-page="5"><strong>Le résumé</strong><small>Toutes les notions sur une seule fiche, imprimable</small></button>
+          </div>
+        </section>
+        <section class="step">
+          <h3>3. Se tester avec le QCM</h3>
+          <div class="quiz-list">
+            <button class="quiz-choice" type="button" data-quiz="0"><strong>Le mix marketing</strong><small>10 questions • 3 vies</small></button>
+            <button class="quiz-choice" type="button" data-quiz="1"><strong>Le PESTEL</strong><small>10 questions • 3 vies</small></button>
+            <button class="quiz-choice" type="button" data-quiz="2"><strong>Le SWOT</strong><small>10 questions • 3 vies</small></button>
+            <button class="quiz-choice" type="button" data-quiz="3"><strong>Choisir le bon outil</strong><small>10 questions • 3 vies</small></button>
+            <button class="quiz-choice" type="button" data-quiz="4"><strong>La méthode RCC</strong><small>10 questions • 3 vies</small></button>
+            <button class="quiz-choice" type="button" data-quiz="5"><strong>Le grand défi : tout mélangé</strong><small>50 questions • 3 vies</small></button>
+          </div>
+        </section>
+        <section class="step">
+          <h3>4. S’entraîner comme en IE</h3>
+          <div class="quiz-list">
+            <button class="quiz-choice wide" type="button" data-page="6"><strong>L’exercice corrigé : le cas VéloCap</strong><small>6 questions • 20 points • environ 1 heure</small></button>
+          </div>
+        </section>
       </div>
-      <div id="quiz" class="game-card" hidden>
-        <div class="game-top">
-          <button id="quitQuiz" class="secondary" type="button">Tous les quiz</button>
-          <strong><span class="heart" aria-hidden="true">♥</span> <span id="lives"></span></strong>
+
+      <section id="courseView" class="course-view" aria-labelledby="courseTitle" hidden>
+        <div class="course-toolbar">
+          <button id="backFromCourse" class="back-button" type="button">← Retour au menu</button>
+          <select id="courseJump" aria-label="Choisir une page"></select>
         </div>
-        <div class="meta"><strong id="category"></strong><span id="counter"></span></div>
-        <progress id="progress" aria-label="Questions réussies" value="0" max="10"></progress>
-        <h3 id="question" tabindex="-1"></h3>
+        <h2 id="courseTitle" tabindex="-1"></h2>
+        <div id="courseBody"></div>
+        <div class="course-nav">
+          <button id="previousCourse" class="secondary" type="button">← Précédent</button>
+          <button id="startCourseQuiz" class="primary" type="button"></button>
+          <button id="nextCourse" class="secondary" type="button">Suivant →</button>
+        </div>
+      </section>
+
+      <main id="quiz" hidden>
+        <div class="quiz-toolbar">
+          <button id="quitQuiz" class="back-button" type="button">← Retour au menu</button>
+          <div class="meta"><span id="category"></span><span id="counter"></span></div>
+        </div>
+        <h2 id="question"></h2>
         <div id="qcmAnswers"></div>
-        <p id="feedback" role="status"></p>
-        <button id="next" class="primary" type="button" hidden>Question suivante</button>
-      </div>
-      <div id="endScreen" class="game-card" hidden>
-        <h3 id="resultTitle" tabindex="-1"></h3>
-        <p id="resultText"></p>
-        <div class="actions">
-          <button id="restart" class="primary" type="button">Rejouer</button>
-          <button id="backMenu" class="secondary" type="button">Tous les quiz</button>
+        <p id="feedback" aria-live="polite"></p>
+        <button id="nextQuestion" class="primary" type="button" hidden>Question suivante →</button>
+      </main>
+
+      <div id="endScreen" class="overlay">
+        <div class="overlay-inner">
+          <div id="resultIcon" class="result-icon"></div>
+          <h2 id="resultTitle"></h2>
+          <p id="resultText"></p>
+          <button id="restart" class="primary" type="button">Relancer le quiz</button>
+          <button id="backMenu" class="secondary" type="button">Retour au menu</button>
         </div>
       </div>
-      <noscript><p>Active JavaScript pour jouer au QCM.</p></noscript>
+    </section>
+    <footer>Dans le QCM, une erreur coûte une vie. La page fonctionne hors ligne.</footer>
+  </div>
+
+  <!-- COURS 1 : MIX -->
+  <template data-title="Le mix marketing" data-quiz="0">
+    <p class="course-intro">Le mix marketing (ou plan de marchéage) est l’ensemble des décisions concrètes qui permettent d’appliquer la stratégie marketing de l’entreprise. Ton cours en retient cinq domaines : les 5P.</p>
+    <section class="course-block">
+      <h3>1. Où se place le mix dans la démarche ?</h3>
+      <ol>
+        <li><strong>Marketing stratégique</strong> (long terme) : diagnostic, segmentation, ciblage, positionnement.</li>
+        <li><strong>Marketing opérationnel</strong> (court terme) : le mix marketing.</li>
+      </ol>
+      <p>On décide d’abord à qui on s’adresse et quelle image on veut avoir. On choisit ensuite le produit, le prix, la distribution, la communication et le personnel qui vont avec.</p>
+    </section>
+    <section class="course-block">
+      <h3>2. Les 5P</h3>
+      <div class="table-wrap"><table>
+        <tr><th>P</th><th>En français</th><th>Ce qu’on y décide</th></tr>
+        <tr><td><strong>Product</strong></td><td>Produit</td><td>Caractéristiques, qualité, design, marque, emballage, gamme, services associés</td></tr>
+        <tr><td><strong>Price</strong></td><td>Prix</td><td>Niveau de prix, réductions, facilités de paiement</td></tr>
+        <tr><td><strong>Place</strong></td><td>Distribution</td><td>Points de vente, site marchand, livraison, intermédiaires</td></tr>
+        <tr><td><strong>Promotion</strong></td><td>Communication</td><td>Publicité, réseaux sociaux, relations presse, opérations promotionnelles</td></tr>
+        <tr><td><strong>People</strong></td><td>Personnel</td><td>Accueil, conseil, formation, attitude, service client</td></tr>
+      </table></div>
+      <p>Tu peux aussi rencontrer les <strong>4P</strong> (sans People) ou les <strong>7P</strong> (avec Process, le parcours client, et Physical evidence, les preuves matérielles comme la boutique).</p>
+    </section>
+    <section class="course-block">
+      <h3>3. Produit : les notions à connaître</h3>
+      <ul>
+        <li><strong>3 dimensions :</strong> matérielle (caractéristiques techniques), fonctionnelle (à quoi il sert), d’image (marque, design, emballage).</li>
+        <li><strong>Cycle de vie :</strong> lancement → croissance → maturité → déclin.</li>
+        <li><strong>Gamme :</strong> largeur = nombre de familles ; profondeur = nombre de produits dans une famille ; longueur = nombre total de produits.</li>
+      </ul>
+    </section>
+    <section class="course-block">
+      <h3>4. Prix : les trois stratégies</h3>
+      <ul>
+        <li><strong>Écrémage :</strong> prix élevé, pour viser une clientèle prête à payer plus et donner une image haut de gamme.</li>
+        <li><strong>Pénétration :</strong> prix bas, pour toucher vite beaucoup de clients et gagner des parts de marché.</li>
+        <li><strong>Alignement :</strong> prix proche de celui des concurrents.</li>
+      </ul>
+      <p>Pour fixer un prix, on regarde trois éléments : les coûts, la demande et la concurrence.</p>
+    </section>
+    <section class="course-block">
+      <h3>5. Distribution et communication</h3>
+      <ul>
+        <li><strong>Monocanal :</strong> un seul canal de vente. <strong>Multicanal :</strong> plusieurs canaux qui coexistent. <strong>Omnicanal :</strong> des canaux reliés entre eux, par exemple une commande en ligne retirée en magasin.</li>
+        <li><strong>Communication média :</strong> télévision, presse, radio, affichage, cinéma, internet.</li>
+        <li><strong>Communication hors média :</strong> salons, promotions, e-mailing, parrainage, relations publiques.</li>
+      </ul>
+    </section>
+    <section class="course-block">
+      <h3>6. La cohérence, le point à ne pas oublier</h3>
+      <p>Les 5P doivent être cohérents <strong>entre eux</strong> et avec <strong>la cible et le positionnement</strong>. Une marque de luxe vendue à prix cassé dans un hypermarché perd son image, même si chaque décision paraît défendable séparément.</p>
+    </section>
+    <aside class="course-callout"><h3>Exemple : Sephora</h3><p>Produit : large choix de marques et marque propre. Prix : de l’accessible au luxe. Distribution : magasins et site marchand. Communication : réseaux sociaux et programme de fidélité. Personnel : conseillers beauté en magasin.</p></aside>
+    <aside class="course-callout warning"><h3>Les pièges à éviter</h3><p><strong>Place</strong> veut dire distribution, pas « place sur le marché ». <strong>Promotion</strong> veut dire toute la communication, pas seulement les réductions. Une baisse de prix se range dans Price ; la campagne qui l’annonce, dans Promotion.</p></aside>
+  </template>
+
+  <!-- COURS 2 : PESTEL -->
+  <template data-title="Le PESTEL" data-quiz="1">
+    <p class="course-intro">Le PESTEL analyse le macro-environnement : six familles de facteurs extérieurs que l’entreprise ne contrôle pas, mais qui influencent son activité.</p>
+    <section class="course-block">
+      <h3>1. Les six facteurs</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Facteur</th><th>Ce qu’on cherche</th><th>Exemple</th></tr>
+        <tr><td><strong>P</strong>olitique</td><td>Orientations de l’État ou des collectivités, aides, stabilité</td><td>Une région subventionne l’achat de vélos</td></tr>
+        <tr><td><strong>É</strong>conomique</td><td>Croissance, inflation, chômage, taux d’intérêt, pouvoir d’achat</td><td>L’inflation pousse les ménages à reporter leurs achats</td></tr>
+        <tr><td><strong>S</strong>ociologique</td><td>Démographie, modes de vie, valeurs, habitudes de consommation</td><td>Les consommateurs achètent plus de seconde main</td></tr>
+        <tr><td><strong>T</strong>echnologique</td><td>Innovations, numérique, automatisation, recherche</td><td>L’IA permet de répondre aux clients à toute heure</td></tr>
+        <tr><td><strong>É</strong>cologique</td><td>Climat, ressources, déchets, pollution</td><td>Les sécheresses réduisent les récoltes</td></tr>
+        <tr><td><strong>L</strong>égal</td><td>Lois, règlements, normes obligatoires, droit du travail ou de la consommation</td><td>Le RGPD encadre les fichiers clients</td></tr>
+      </table></div>
+    </section>
+    <section class="course-block">
+      <h3>2. Faire un PESTEL en quatre étapes</h3>
+      <ol>
+        <li><strong>Repérer</strong> dans le document les faits extérieurs à l’entreprise.</li>
+        <li><strong>Classer</strong> chaque fait dans une lettre.</li>
+        <li><strong>Expliquer l’effet</strong> sur l’entreprise étudiée.</li>
+        <li><strong>Conclure :</strong> opportunité (effet favorable) ou menace (effet défavorable).</li>
+      </ol>
+    </section>
+    <section class="course-block">
+      <h3>3. Macro-environnement ou micro-environnement ?</h3>
+      <p>Le <strong>macro-environnement</strong> touche toutes les entreprises du secteur : c’est le PESTEL. Le <strong>micro-environnement</strong> regroupe les acteurs proches : clients, concurrents, fournisseurs, distributeurs.</p>
+      <p>L’arrivée d’un concurrent n’entre donc pas dans le PESTEL. Elle apparaît en revanche dans le SWOT, en menace.</p>
+    </section>
+    <section class="course-block">
+      <h3>4. Comment choisir entre deux lettres</h3>
+      <ul>
+        <li><strong>Politique ou Légal ?</strong> Une orientation ou une aide publique → P. Une règle que l’entreprise doit respecter → L.</li>
+        <li><strong>Sociologique ou Écologique ?</strong> Les consommateurs changent d’habitudes → S. La nature, les ressources ou les déchets sont concernés → É.</li>
+        <li><strong>Économique ou Sociologique ?</strong> On parle d’argent (revenu, prix, emploi) → É. On parle de comportements ou de population → S.</li>
+      </ul>
+      <p>Certains faits peuvent aller dans deux cases. Choisis-en une et justifie ton choix.</p>
+    </section>
+    <aside class="course-callout"><h3>Exemple : une sandwicherie</h3><p>« La hausse du prix du blé » est un facteur économique. Effet : le pain coûte plus cher, donc la marge baisse si le prix de vente ne change pas. Conclusion : c’est une menace.</p></aside>
+    <aside class="course-callout warning"><h3>Les pièges à éviter</h3><p>Ne mets jamais une force ou une faiblesse de l’entreprise dans un PESTEL : il est entièrement externe. Ne te contente pas non plus d’une liste de faits sans expliquer leur effet.</p></aside>
+  </template>
+
+  <!-- COURS 3 : SWOT -->
+  <template data-title="Le SWOT" data-quiz="2">
+    <p class="course-intro">Le SWOT est une matrice qui résume le diagnostic de l’entreprise : ses forces et ses faiblesses (interne), les opportunités et les menaces de son environnement (externe).</p>
+    <section class="course-block">
+      <h3>1. La matrice</h3>
+      <div class="swot">
+        <div class="plus"><h4>Strengths : forces (interne)</h4><ul><li>Ce que l’entreprise fait mieux que ses concurrents</li><li>Ex. : équipe experte, marque connue, trésorerie solide</li></ul></div>
+        <div class="minus"><h4>Weaknesses : faiblesses (interne)</h4><ul><li>Ce qui la pénalise par rapport à ses concurrents</li><li>Ex. : pas de site marchand, gamme vieillissante</li></ul></div>
+        <div class="plus"><h4>Opportunities : opportunités (externe)</h4><ul><li>Ce qui, autour d’elle, peut l’aider</li><li>Ex. : demande en hausse, nouvelle aide publique</li></ul></div>
+        <div class="minus"><h4>Threats : menaces (externe)</h4><ul><li>Ce qui, autour d’elle, peut lui nuire</li><li>Ex. : nouveau concurrent, hausse des coûts</li></ul></div>
+      </div>
+    </section>
+    <section class="course-block">
+      <h3>2. Les deux questions pour bien classer</h3>
+      <ol>
+        <li><strong>L’entreprise peut-elle agir directement dessus ?</strong> Oui → interne. Non → externe.</li>
+        <li><strong>L’effet est-il favorable ?</strong> Oui → force ou opportunité. Non → faiblesse ou menace.</li>
+      </ol>
+    </section>
+    <section class="course-block">
+      <h3>3. D’où viennent les informations ?</h3>
+      <ul>
+        <li><strong>Diagnostic interne :</strong> produits, prix, distribution, communication, personnel, finances, organisation. Les 5P t’aident à ne rien oublier.</li>
+        <li><strong>Diagnostic externe :</strong> le PESTEL pour le macro-environnement, plus les concurrents, les clients et les fournisseurs.</li>
+      </ul>
+    </section>
+    <section class="course-block">
+      <h3>4. Exploiter le SWOT</h3>
+      <p>Une matrice sans conclusion est incomplète. Croise les cases pour trouver des actions :</p>
+      <ul>
+        <li><strong>Force + opportunité :</strong> utiliser un atout pour saisir une occasion.</li>
+        <li><strong>Force + menace :</strong> utiliser un atout pour se protéger.</li>
+        <li><strong>Faiblesse + opportunité :</strong> corriger un point faible pour profiter du marché.</li>
+        <li><strong>Faiblesse + menace :</strong> traiter en priorité ce qui met l’entreprise en danger.</li>
+      </ul>
+      <p>Termine par une phrase de synthèse qui indique la priorité de l’entreprise.</p>
+    </section>
+    <aside class="course-callout"><h3>Exemple : un fleuriste de quartier</h3><p>Force : des bouquets sur mesure. Faiblesse : aucune vente en ligne. Opportunité : la demande de fleurs locales augmente. Menace : des sites livrent en 24 h. Recommandation : ouvrir la commande en ligne avec retrait en boutique, en mettant en avant les fleurs locales.</p></aside>
+    <aside class="course-callout warning"><h3>Les pièges à éviter</h3><p>« Lancer un site internet » n’est pas une opportunité : c’est une <strong>action</strong> que l’entreprise décide. L’opportunité est le fait extérieur, par exemple « les achats en ligne progressent ». De même, un concurrent puissant est une menace, pas une faiblesse.</p></aside>
+  </template>
+
+  <!-- COURS 4 : RELIER LES OUTILS -->
+  <template data-title="Relier les trois outils" data-quiz="3">
+    <p class="course-intro">Le PESTEL, le SWOT et le mix marketing se suivent : on analyse l’environnement, on résume le diagnostic, puis on décide des actions.</p>
+    <section class="course-block">
+      <h3>1. L’ordre de la démarche</h3>
+      <ol>
+        <li><strong>PESTEL :</strong> j’analyse l’environnement.</li>
+        <li><strong>SWOT :</strong> je place ces résultats en opportunités et menaces, puis j’ajoute les forces et les faiblesses.</li>
+        <li><strong>Segmentation, ciblage, positionnement :</strong> je choisis à qui m’adresser et avec quelle image.</li>
+        <li><strong>Mix marketing :</strong> je décide des actions concrètes sur les 5P.</li>
+      </ol>
+    </section>
+    <section class="course-block">
+      <h3>2. Quel outil pour quel besoin ?</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Outil</th><th>Interne ou externe ?</th><th>À quoi il sert</th></tr>
+        <tr><td><strong>PESTEL</strong></td><td>Externe</td><td>Comprendre l’environnement</td></tr>
+        <tr><td><strong>SWOT</strong></td><td>Interne et externe</td><td>Résumer le diagnostic</td></tr>
+        <tr><td><strong>Mix marketing</strong></td><td>Décisions de l’entreprise</td><td>Agir sur le marché</td></tr>
+      </table></div>
+    </section>
+    <section class="course-block">
+      <h3>3. Rédiger une réponse complète</h3>
+      <p>Réponds à la question, justifie avec le cours, puis prouve avec le cas.</p>
+      <p><strong>Question :</strong> l’arrivée d’un concurrent à bas prix est-elle une faiblesse pour la boulangerie Martin ?</p>
+      <p><strong>Réponse trop courte :</strong> « Non, c’est une menace. »</p>
+      <p><strong>Réponse complète :</strong> « Non, l’arrivée de ce concurrent est une menace. En effet, dans un SWOT, une faiblesse est interne à l’entreprise, alors qu’une menace est externe et défavorable. Ici, une chaîne ouvre à 200 mètres et vend sa baguette 20 centimes de moins : la boulangerie risque de perdre ses clients les plus sensibles au prix. »</p>
+    </section>
+    <section class="course-block">
+      <h3>4. Le jour de l’IE</h3>
+      <ul>
+        <li>Repère le verbe : <strong>identifier</strong> = citer et classer ; <strong>analyser</strong> = expliquer les effets ; <strong>proposer</strong> = donner une action et la justifier.</li>
+        <li>Surligne les faits du document avec deux couleurs : interne et externe.</li>
+        <li>Pour un SWOT ou un PESTEL, ajoute au tableau une phrase de définition et une phrase de conclusion.</li>
+        <li>Cite les chiffres et le numéro de l’annexe.</li>
+      </ul>
+    </section>
+    <aside class="course-callout warning"><h3>Le piège à éviter</h3><p>Recopier le document n’est pas l’analyser. Après chaque fait, demande-toi : « Qu’est-ce que ça change pour l’entreprise ? » La réponse à cette question est ton analyse.</p></aside>
+  </template>
+
+  <!-- COURS 5 : RCC -->
+  <template data-title="La méthode RCC" data-quiz="4">
+    <p class="course-intro">La méthode RCC sert à traiter une objection du client sans le braquer. On cherche d’abord à comprendre le frein réel, puis on y répond : Reformuler, Creuser, Convaincre.</p>
+    <section class="course-block">
+      <h3>1. Qu’est-ce qu’une objection ?</h3>
+      <p>C’est une remarque ou une réserve du client qui freine l’achat. Elle peut être :</p>
+      <ul>
+        <li><strong>fondée :</strong> sincère et justifiée ;</li>
+        <li><strong>non fondée :</strong> due à un malentendu ou à un manque d’information ;</li>
+        <li><strong>un prétexte :</strong> une excuse pour esquiver ou pour marchander.</li>
+      </ul>
+      <p>La règle de base : ne jamais répondre par un contre-argument immédiat. Le client se sentirait contredit et l’échange deviendrait un conflit.</p>
+    </section>
+    <section class="course-block">
+      <h3>2. Les étapes</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Étape</th><th>Ce que fait le vendeur</th><th>Exemple de phrase</th></tr>
+        <tr><td><strong>Reformuler</strong></td><td>Accueillir la remarque avec bienveillance et la redire avec ses propres mots, sous forme de besoin</td><td>« Je comprends : vous voulez être sûr que cet achat vaut son prix. »</td></tr>
+        <tr><td><strong>Creuser</strong></td><td>Poser des questions ouvertes pour trouver l’origine du blocage</td><td>« Par rapport à quelle solution comparez-vous ? »</td></tr>
+        <tr><td><strong>Convaincre</strong></td><td>Répondre uniquement au frein identifié, avec un bénéfice et une preuve</td><td>« Vous serez dépanné rapidement : notre atelier répare en 48 heures. »</td></tr>
+        <tr><td><strong>+ Contrôler</strong></td><td>Vérifier que l’objection est levée avant de poursuivre ou de conclure</td><td>« Est-ce que cela répond à votre inquiétude ? »</td></tr>
+      </table></div>
+      <p>RCC résume la méthode en trois temps. Contrôler est la dernière vérification : selon les versions, elle compte comme une quatrième étape ou fait partie du dernier C.</p>
+    </section>
+    <section class="course-block">
+      <h3>3. Convaincre avec le CAP</h3>
+      <ul>
+        <li><strong>Caractéristique :</strong> un fait sur l’offre (« un atelier est intégré à la boutique »).</li>
+        <li><strong>Avantage :</strong> ce que le client y gagne (« vous n’êtes pas privé longtemps de votre vélo »).</li>
+        <li><strong>Preuve :</strong> un élément vérifiable (« nos clients nous notent 4,8/5 sur 320 avis »).</li>
+      </ul>
+    </section>
+    <section class="course-block">
+      <h3>4. Exemple : une objection sur le prix</h3>
+      <p><strong>Client :</strong> « Votre solution est trop chère. »</p>
+      <div class="table-wrap"><table>
+        <tr><th>Étape</th><th>But du commercial</th><th>Exemple de phrase</th></tr>
+        <tr><td><strong>Reformuler</strong></td><td>Légitimer et apaiser</td><td>« Je comprends tout à fait que le budget soit un critère décisif pour vous aujourd’hui. »</td></tr>
+        <tr><td><strong>Creuser</strong></td><td>Isoler le vrai frein</td><td>« Quand vous dites que c’est élevé, est-ce par rapport à votre enveloppe globale ou au tarif d’un concurrent ? »</td></tr>
+        <tr><td><strong>Convaincre</strong></td><td>Répondre sur la valeur</td><td>« Justement, notre solution inclut la maintenance 24 h/24, ce qui vous évite les frais d’intervention imprévus de votre prestataire actuel. »</td></tr>
+        <tr><td><strong>Contrôler</strong></td><td>Verrouiller l’accord</td><td>« Est-ce que cette approche vous semble plus cohérente avec vos objectifs de rentabilité ? »</td></tr>
+      </table></div>
+      <p>Ici, la question pour creuser est <strong>alternative</strong> : elle propose deux réponses. Elle est utile pour préciser un frein. Pour laisser le client s’exprimer librement, commence par une question ouverte : « Qu’est-ce qui vous fait dire que c’est trop cher ? »</p>
+    </section>
+    <section class="course-block">
+      <h3>5. RCC, CRAC : ne pas se perdre dans les noms</h3>
+      <p><strong>CRAC</strong> signifie Creuser, Reformuler, Argumenter, Contrôler. L’idée est la même que dans RCC, seul l’ordre des deux premières étapes change. Ton cours donne aussi cinq étapes proches : approuver, comprendre, répondre, contrôler, adapter.</p>
+      <p>Dans ta copie, utilise le nom et l’ordre donnés en classe.</p>
+    </section>
+    <section class="course-block">
+      <h3>6. Le lien avec le mix et le SWOT</h3>
+      <p>Les forces du SWOT et les 5P te donnent des arguments. Les menaces et les faiblesses t’aident à prévoir les objections. Par exemple, un concurrent moins cher annonce l’objection « c’est trop cher ».</p>
+    </section>
+    <aside class="course-callout"><h3>Autre exemple : une objection sur le délai</h3><p><strong>Client :</strong> « Votre délai de livraison est trop long. »<br><strong>Reformuler :</strong> « Si je comprends bien, vous avez besoin du produit à une date précise. »<br><strong>Creuser :</strong> « Pour quand vous le faut-il, et pour quel usage ? »<br><strong>Client :</strong> « Pour l’ouverture de mon magasin, le 15. »<br><strong>Convaincre :</strong> « Nous pouvons livrer en deux fois. Les présentoirs arrivent le 12, vous ouvrez donc à la date prévue. Je l’inscris sur le bon de commande. »<br><strong>Contrôler :</strong> « Est-ce que cette organisation vous convient ? »</p></aside>
+    <aside class="course-callout warning"><h3>Les pièges à éviter</h3><p>Reformuler ne veut pas dire donner raison au client ni répéter sa phrase mot pour mot. Évite « Oui, mais… », qui annonce une contradiction. N’accorde pas une remise avant d’avoir creusé : le prix n’est pas toujours le vrai frein.</p></aside>
+  </template>
+
+  <!-- RÉSUMÉ -->
+  <template data-title="Le résumé" data-quiz="5">
+    <p class="course-intro">À relire la veille et juste avant l’IE.</p>
+    <section class="course-block">
+      <h3>Les trois définitions à savoir par cœur</h3>
+      <ul>
+        <li><strong>Mix marketing :</strong> ensemble des décisions opérationnelles sur les 5P, qui appliquent la stratégie marketing.</li>
+        <li><strong>PESTEL :</strong> outil d’analyse du macro-environnement en six facteurs.</li>
+        <li><strong>SWOT :</strong> matrice qui résume le diagnostic interne (forces, faiblesses) et externe (opportunités, menaces).</li>
+      </ul>
+    </section>
+    <section class="course-block">
+      <h3>Les 5P</h3>
+      <ul>
+        <li><strong>Product :</strong> produit, gamme, marque, services.</li>
+        <li><strong>Price :</strong> écrémage (élevé), pénétration (bas), alignement (comme les concurrents).</li>
+        <li><strong>Place :</strong> distribution mono, multi ou omnicanale.</li>
+        <li><strong>Promotion :</strong> communication média et hors média.</li>
+        <li><strong>People :</strong> accueil, conseil, service client.</li>
+      </ul>
+      <p>Mot clé : <strong>cohérence</strong> entre les 5P, la cible et le positionnement.</p>
+    </section>
+    <section class="course-block">
+      <h3>PESTEL</h3>
+      <ul>
+        <li><strong>Politique :</strong> État, collectivités, aides.</li>
+        <li><strong>Économique :</strong> inflation, chômage, pouvoir d’achat.</li>
+        <li><strong>Sociologique :</strong> population, modes de vie, habitudes.</li>
+        <li><strong>Technologique :</strong> innovations, numérique.</li>
+        <li><strong>Écologique :</strong> climat, ressources, déchets.</li>
+        <li><strong>Légal :</strong> lois, normes obligatoires.</li>
+      </ul>
+      <p>Réflexe : <strong>fait → lettre → effet → opportunité ou menace</strong>.</p>
+    </section>
+    <section class="course-block">
+      <h3>SWOT</h3>
+      <div class="swot">
+        <div class="plus"><h4>Forces</h4>Interne, favorable</div>
+        <div class="minus"><h4>Faiblesses</h4>Interne, défavorable</div>
+        <div class="plus"><h4>Opportunités</h4>Externe, favorable</div>
+        <div class="minus"><h4>Menaces</h4>Externe, défavorable</div>
+      </div>
+      <p>Réflexe : l’entreprise peut agir directement dessus → interne. Sinon → externe.</p>
+    </section>
+    <section class="course-block">
+      <h3>L’ordre de la démarche</h3>
+      <p><strong>PESTEL → SWOT → segmentation → ciblage → positionnement → mix marketing</strong></p>
+    </section>
+    <section class="course-block">
+      <h3>La méthode RCC, pour traiter une objection</h3>
+      <ul>
+        <li><strong>Reformuler :</strong> accueillir la remarque et la redire sous forme de besoin.</li>
+        <li><strong>Creuser :</strong> poser des questions ouvertes pour trouver le vrai frein.</li>
+        <li><strong>Convaincre :</strong> répondre à ce frein avec un CAP (Caractéristique, Avantage, Preuve).</li>
+        <li><strong>+ Contrôler :</strong> vérifier que l’objection est levée.</li>
+      </ul>
+      <p>Réflexe : jamais de contre-argument immédiat.</p>
+    </section>
+    <aside class="course-callout warning"><h3>Les six erreurs à éviter</h3><p>1. Mettre un concurrent dans les faiblesses : c’est une menace.<br>2. Mettre un concurrent dans le PESTEL : il fait partie du micro-environnement.<br>3. Écrire une action dans les opportunités.<br>4. Réduire « Promotion » aux réductions de prix.<br>5. Lister des faits sans expliquer leur effet.<br>6. Répondre à une objection avant d’avoir creusé.</p></aside>
+  </template>
+
+  <!-- EXERCICE -->
+  <template data-title="L’exercice corrigé : le cas VéloCap">
+    <p class="course-intro">Fais l’exercice sur feuille, sans le cours, en 1 heure environ. Ouvre chaque corrigé seulement après avoir rédigé ta réponse. L’entreprise et ses chiffres sont fictifs.</p>
+    <section class="course-block">
+      <h3>Le contexte</h3>
+      <p>VéloCap est une boutique de vélos électriques installée au centre-ville d’Arras depuis 2021. Elle emploie six personnes. Ses clients sont surtout des actifs de 30 à 55 ans qui vont travailler à vélo. La gérante veut que VéloCap soit reconnue comme « le spécialiste local du vélo électrique fiable et bien suivi ». Pendant ton stage, elle te demande d’analyser la situation avant de choisir ses prochaines actions.</p>
+    </section>
+    <section class="course-block">
+      <h3>Annexe 1 : VéloCap aujourd’hui</h3>
+      <ul>
+        <li>Chiffre d’affaires : 400 000 € en N-1 et 460 000 € en N. Le marché local du vélo électrique représente 2 300 000 € en N.</li>
+        <li>12 modèles, de 1 900 € à 3 500 €. À modèle comparable, les prix dépassent d’environ 10 % ceux des grandes surfaces de sport.</li>
+        <li>Un atelier intégré répare les vélos en 48 heures.</li>
+        <li>Les vendeurs suivent deux formations par an. Note moyenne : 4,8/5 sur 320 avis en ligne.</li>
+        <li>Le site internet présente les modèles mais ne permet ni d’acheter ni de réserver un essai.</li>
+        <li>La communication se limite à une page Facebook mise à jour une fois par mois. La boutique est peu connue hors du centre-ville.</li>
+        <li>Un seul fournisseur livre 80 % des vélos.</li>
+      </ul>
+    </section>
+    <section class="course-block">
+      <h3>Annexe 2 : l’environnement de VéloCap</h3>
+      <ul>
+        <li>La collectivité locale vote une aide de 300 € pour l’achat d’un vélo électrique.</li>
+        <li>L’inflation des dernières années a réduit le budget que les ménages consacrent aux gros achats.</li>
+        <li>De plus en plus d’actifs choisissent le vélo pour leur santé et leurs trajets quotidiens.</li>
+        <li>Les nouvelles batteries offrent une meilleure autonomie et se rechargent plus vite.</li>
+        <li>La fabrication des batteries consomme des métaux dont l’extraction pollue.</li>
+        <li>La loi impose au vendeur une garantie légale de conformité de deux ans sur les vélos neufs vendus aux particuliers.</li>
+        <li>Une grande enseigne de sport vient d’ouvrir à 3 km, avec des vélos électriques dès 1 299 €.</li>
+      </ul>
     </section>
 
-    <details class="sources">
-      <summary>Sources de la fiche</summary>
-      <ul>
-        <li>Support de cours du chapitre et QCM fourni.</li>
-        <li><a href="https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070721/LEGISCTA000032037829/">Légifrance · Écrit et signature électroniques</a></li>
-        <li><a href="https://www.legifrance.gouv.fr/eli/decret/2017/9/28/JUSC1716705D/jo/texte/fr">Légifrance · Signature électronique qualifiée</a></li>
-        <li><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006219127/">Légifrance · Preuve des actes de commerce</a></li>
-        <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31463">Service Public · Lettre recommandée électronique</a></li>
-        <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10488">Service Public · Commande en ligne et archivage</a></li>
-        <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10485">Service Public · Droit de rétractation</a></li>
-        <li><a href="https://cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/comment-mettre-mon-site-web-en-conformite">CNIL · Cookies et traceurs</a></li>
-        <li><a href="https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel">CNIL · Prospection par e-mail</a></li>
-      </ul>
-    </details>
-  </main>
+    <section class="course-block">
+      <h3>Question 1 <span class="pts">(2 points)</span></h3>
+      <p>Calcule l’évolution du chiffre d’affaires de VéloCap et sa part de marché locale en valeur. Commente les résultats.</p>
+      <details class="fix"><summary>Voir le corrigé de la question 1</summary>
+        <p><strong>Évolution du CA</strong> = (CA N − CA N-1) ÷ CA N-1 × 100<br>(460 000 − 400 000) ÷ 400 000 × 100 = <strong>15 %</strong></p>
+        <p><strong>Part de marché en valeur</strong> = CA de l’entreprise ÷ CA du marché × 100<br>460 000 ÷ 2 300 000 × 100 = <strong>20 %</strong></p>
+        <p>Le chiffre d’affaires de VéloCap progresse de 15 % et la boutique réalise un cinquième des ventes locales. On ne peut pas dire si elle est leader, car l’annexe ne donne pas les parts de marché des concurrents.</p>
+        <p><strong>Barème :</strong> 0,5 point par calcul, 1 point pour le commentaire.</p>
+      </details>
+    </section>
+
+    <section class="course-block">
+      <h3>Question 2 <span class="pts">(4 points)</span></h3>
+      <p>À l’aide de l’annexe 2, réalise l’analyse PESTEL de VéloCap. Précise pour chaque facteur s’il s’agit d’une opportunité ou d’une menace.</p>
+      <details class="fix"><summary>Voir le corrigé de la question 2</summary>
+        <p>Le PESTEL étudie les facteurs politiques, économiques, sociologiques, technologiques, écologiques et légaux du macro-environnement, que l’entreprise ne contrôle pas.</p>
+        <div class="table-wrap"><table>
+          <tr><th>Facteur</th><th>Fait de l’annexe 2</th><th>Effet sur VéloCap</th><th>Conclusion</th></tr>
+          <tr><td>Politique</td><td>Aide locale de 300 €</td><td>Le vélo revient moins cher au client, ce qui facilite la vente</td><td>Opportunité</td></tr>
+          <tr><td>Économique</td><td>Inflation, budget réduit</td><td>Des clients peuvent reporter un achat d’au moins 1 900 €</td><td>Menace</td></tr>
+          <tr><td>Sociologique</td><td>Plus d’actifs à vélo</td><td>La demande augmente sur sa cible principale</td><td>Opportunité</td></tr>
+          <tr><td>Technologique</td><td>Batteries plus performantes</td><td>Nouveaux arguments de vente et raison de renouveler son vélo</td><td>Opportunité</td></tr>
+          <tr><td>Écologique</td><td>Extraction polluante des métaux</td><td>L’image « verte » du vélo électrique peut être critiquée</td><td>Menace</td></tr>
+          <tr><td>Légal</td><td>Garantie légale de deux ans</td><td>VéloCap doit prendre en charge les défauts couverts, ce qui a un coût</td><td>Menace (contrainte)</td></tr>
+        </table></div>
+        <p><strong>Conclusion :</strong> l’environnement est plutôt favorable grâce à la hausse de la demande et à l’aide locale. La baisse du budget des ménages reste le principal point de vigilance.</p>
+        <p><strong>Attention :</strong> l’ouverture de la grande enseigne ne va pas dans le PESTEL. Un concurrent appartient au micro-environnement. Tu l’utiliseras dans le SWOT.</p>
+        <p><strong>Autre réponse acceptable :</strong> la garantie peut être une opportunité si tu expliques qu’elle rassure l’acheteur et que l’atelier intégré permet de bien la gérer.</p>
+        <p><strong>Barème :</strong> 0,5 point pour la définition, 3 points pour les six facteurs et leur effet, 0,5 point pour la conclusion.</p>
+      </details>
+    </section>
+
+    <section class="course-block">
+      <h3>Question 3 <span class="pts">(4 points)</span></h3>
+      <p>Présente le diagnostic de VéloCap dans une matrice SWOT, puis rédige une courte synthèse.</p>
+      <details class="fix"><summary>Voir le corrigé de la question 3</summary>
+        <p>Le SWOT résume le diagnostic interne (forces et faiblesses) et le diagnostic externe (opportunités et menaces).</p>
+        <div class="swot">
+          <div class="plus"><h4>Forces</h4><ul><li>Vendeurs formés, note de 4,8/5 sur 320 avis</li><li>Atelier intégré, réparation en 48 heures</li><li>CA en hausse de 15 %</li></ul></div>
+          <div class="minus"><h4>Faiblesses</h4><ul><li>Ni vente ni réservation en ligne</li><li>Faible notoriété hors du centre-ville</li><li>Communication rare, une seule page Facebook</li><li>Dépendance à un fournisseur (80 % des vélos)</li></ul></div>
+          <div class="plus"><h4>Opportunités</h4><ul><li>Aide locale de 300 €</li><li>Usage du vélo en hausse chez les actifs</li><li>Progrès des batteries</li></ul></div>
+          <div class="minus"><h4>Menaces</h4><ul><li>Grande enseigne à 3 km, vélos dès 1 299 €</li><li>Budget des ménages réduit</li><li>Critiques sur l’impact écologique des batteries</li><li>Obligations de garantie</li></ul></div>
+        </div>
+        <p><strong>Synthèse :</strong> VéloCap a de vrais atouts de service sur un marché porteur, mais elle est trop peu visible et peu présente en ligne face à un nouveau concurrent moins cher. Sa priorité est de faire connaître son expertise.</p>
+        <p><strong>Et le prix, plus élevé de 10 % ?</strong> Tu peux le classer en faiblesse face à la grande enseigne. Tu peux aussi expliquer qu’il est cohérent avec le positionnement de spécialiste. C’est la justification qui compte.</p>
+        <p><strong>Barème :</strong> 0,75 point par case, 1 point pour la synthèse.</p>
+      </details>
+    </section>
+
+    <section class="course-block">
+      <h3>Question 4 <span class="pts">(4 points)</span></h3>
+      <p>Analyse le mix marketing actuel de VéloCap à l’aide des 5P. Propose une amélioration pour chaque P et vérifie la cohérence de l’ensemble avec le positionnement.</p>
+      <details class="fix"><summary>Voir le corrigé de la question 4</summary>
+        <p>Le mix marketing regroupe les décisions sur le produit, le prix, la distribution, la communication et le personnel. Elles doivent être cohérentes entre elles et avec le positionnement.</p>
+        <div class="table-wrap"><table>
+          <tr><th>P</th><th>Situation actuelle</th><th>Amélioration proposée</th></tr>
+          <tr><td>Product</td><td>12 modèles et un atelier intégré : offre spécialisée et suivie</td><td>Créer un forfait d’entretien annuel</td></tr>
+          <tr><td>Price</td><td>De 1 900 € à 3 500 € : prix élevés, justifiés par le service</td><td>Garder ce niveau de prix et proposer un paiement en plusieurs fois</td></tr>
+          <tr><td>Place</td><td>Une boutique et un site sans vente ni réservation : accès limité</td><td>Ajouter la réservation d’essai et la commande en ligne avec retrait en boutique</td></tr>
+          <tr><td>Promotion</td><td>Une publication Facebook par mois : visibilité insuffisante</td><td>Publier chaque semaine des avis clients et des conseils, et démarcher les entreprises locales</td></tr>
+          <tr><td>People</td><td>Vendeurs formés, 4,8/5 : point fort</td><td>Proposer un rendez-vous de suivi un mois après l’achat</td></tr>
+        </table></div>
+        <p><strong>Cohérence :</strong> le produit, le prix et le personnel correspondent déjà à l’image de « spécialiste local fiable et bien suivi ». La distribution et la communication sont à renforcer en priorité.</p>
+        <p><strong>Barème :</strong> 3 points pour l’analyse et les propositions (0,6 point par P), 1 point pour la cohérence.</p>
+      </details>
+    </section>
+
+    <section class="course-block">
+      <h3>Question 5 <span class="pts">(2 points)</span></h3>
+      <p>La gérante hésite entre baisser tous ses prix de 20 % et développer la réservation d’essais en ligne. Que lui recommandes-tu ? Justifie.</p>
+      <details class="fix"><summary>Voir le corrigé de la question 5</summary>
+        <p><strong>Je recommande de développer la réservation d’essais en ligne</strong> plutôt que de baisser tous les prix.</p>
+        <p>Cette action corrige une faiblesse, le manque de services en ligne, et profite d’une opportunité : de plus en plus d’actifs choisissent le vélo. Elle amène aussi les clients vers la principale force de VéloCap, ses vendeurs notés 4,8/5.</p>
+        <p>Avec une baisse de 20 %, le premier prix passerait de 1 900 € à <strong>1 520 €</strong> (1 900 × 0,80). Il resterait plus élevé que les 1 299 € de la grande enseigne, tout en réduisant la marge et l’image de spécialiste.</p>
+        <p>Pour suivre le résultat, la gérante peut mesurer le nombre d’essais réservés par mois et la part des essais qui aboutissent à une vente.</p>
+        <p><strong>Barème :</strong> 0,5 point pour un choix clair, 1,5 point pour la justification avec le SWOT et les chiffres.</p>
+      </details>
+    </section>
+    <section class="course-block">
+      <h3>Question 6 <span class="pts">(4 points)</span></h3>
+      <p>En boutique, un client s’intéresse à un vélo à 2 400 € et te dit : « C’est trop cher, j’en ai vu un à 1 299 € dans la grande enseigne. » Traite cette objection avec la méthode RCC, sans oublier de contrôler. Imagine la réponse du client quand tu creuses.</p>
+      <details class="fix"><summary>Voir le corrigé de la question 6</summary>
+        <p>La méthode RCC consiste à reformuler, creuser, puis convaincre. Elle évite de contredire le client et permet de répondre à son vrai frein.</p>
+        <div class="table-wrap"><table>
+          <tr><th>Étape</th><th>Exemple de réponse</th></tr>
+          <tr><td>Reformuler</td><td>« Je comprends, c’est un budget important. Vous voulez être sûr que la différence de prix est justifiée, c’est bien ça ? »</td></tr>
+          <tr><td>Creuser</td><td>« Quel usage ferez-vous du vélo ? Qu’est-ce qui compte le plus pour vous, en dehors du prix ? »<br><em>Le client : « J’irai au travail avec tous les jours. Je ne peux pas me permettre de tomber en panne. »</em></td></tr>
+          <tr><td>Convaincre (CAP)</td><td>« Notre atelier est intégré à la boutique (caractéristique). En cas de panne, votre vélo est réparé en 48 heures et vous reprenez vite vos trajets (avantage). Nos clients nous donnent 4,8/5 sur 320 avis (preuve). Et si vous avez droit à l’aide locale de 300 €, le vélo vous revient à 2 100 €. »</td></tr>
+          <tr><td>Contrôler</td><td>« Est-ce que cela répond à votre inquiétude ? »</td></tr>
+        </table></div>
+        <p><strong>Pourquoi cette réponse fonctionne :</strong> le vrai frein n’est pas seulement le prix, mais la peur de la panne. L’argument répond à ce frein précis avec une force du SWOT. Le vendeur ne critique pas le concurrent et n’accorde pas de remise.</p>
+        <p><strong>Calcul :</strong> 2 400 − 300 = 2 100 €.</p>
+        <p><strong>Barème :</strong> 1 point par étape. D’autres formulations sont acceptables si l’argument répond au frein découvert.</p>
+      </details>
+    </section>
+    <aside class="course-callout"><h3>Relis ta copie avec ces quatre questions</h3><p>Ai-je répondu à la question posée ? Ai-je défini la notion ? Ai-je cité un fait ou un chiffre de l’annexe ? Ai-je expliqué son effet sur VéloCap ?</p></aside>
+  </template>
 
   <script>
+    // q : phrase à compléter, a : bonne réponse, w : mauvaises réponses, e : explication
     const quizGroups = [
       [
-        { c: "Dématérialisation", q: "La dématérialisation consiste à remplacer un document papier par un document ___.", a: ["numérique"], w: ["manuscrit", "imprimé", "oral"] },
-        { c: "Preuve entre particuliers", q: "Un écrit électronique a la même force ___ que le papier si son auteur est identifiable et son intégrité garantie.", a: ["probante"], w: ["commerciale", "fiscale", "publicitaire"] },
-        { c: "Article 1366 du Code civil", q: "Pour bénéficier de la même force probante que le papier, l’auteur de l’écrit électronique doit être ___.", a: ["identifiable"], w: ["anonyme", "majeur", "salarié"] },
-        { c: "Intégrité", q: "Le contenu du message doit être ___, c'est-à-dire qu'il n'a pas été modifié.", a: ["intègre"], w: ["crypté", "public", "traduit"] },
-        { c: "Preuve entre professionnels", q: "À l’égard des commerçants, la preuve des actes de commerce est en principe ___.", a: ["libre"], w: ["stricte", "interdite", "orale"] },
-        { c: "Signature électronique", q: "Le procédé est présumé fiable lorsqu’il met en œuvre une signature électronique ___.", a: ["qualifiée"], w: ["anonyme", "scannée", "manuscrite"] },
-        { c: "Certificat électronique", q: "La non-___ signifie que le signataire ne peut pas renier sa signature.", a: ["répudiation"], w: ["rétractation", "discrimination", "concurrence"] },
-        { c: "LRE", q: "Pour envoyer une lettre recommandée électronique à un non-professionnel, il faut obligatoirement obtenir son ___.", a: ["accord"], w: ["RIB", "adresse postale", "numéro fiscal"] },
-        { c: "LRE", q: "Le destinataire d’une LRE dispose de ___ jours à compter du lendemain de la notification pour accepter ou refuser l’envoi.", a: ["15"], w: ["3", "30", "60"] },
-        { c: "Archivage numérique", q: "La norme NF Z42-013 définit les exigences pour préserver la valeur ___ des documents archivés.", a: ["probante"], w: ["marchande", "fiscale", "esthétique"] }
+        { q: "Le mix marketing fait partie du marketing ___.", a: "opérationnel", w: ["stratégique", "international", "interne"], e: "Il traduit la stratégie en actions concrètes. La segmentation, le ciblage et le positionnement relèvent du marketing stratégique." },
+        { q: "Dans les 5P, « Place » désigne ___.", a: "la distribution", w: ["la position sur le marché", "l’emplacement du siège social", "l’image de la marque"], e: "Place regroupe les points de vente, le site marchand, la livraison et les intermédiaires." },
+        { q: "Une campagne sur Instagram relève du P de ___.", a: "Promotion", w: ["Place", "Product", "People"], e: "Promotion désigne toute la communication de l’entreprise, pas seulement les réductions." },
+        { q: "Former les vendeurs à l’accueil est une action sur le P de ___.", a: "People", w: ["Promotion", "Place", "Price"], e: "People concerne le personnel en contact avec le client : accueil, conseil, attitude, service." },
+        { q: "Fixer un prix bas pour gagner vite des parts de marché est une stratégie ___.", a: "de pénétration", w: ["d’écrémage", "d’alignement", "de différenciation"], e: "L’écrémage repose sur un prix élevé et l’alignement sur un prix proche de celui des concurrents." },
+        { q: "Une marque de cosmétiques vend du maquillage, des soins et des parfums. Ces trois familles mesurent la ___ de sa gamme.", a: "largeur", w: ["profondeur", "longueur", "hauteur"], e: "Largeur = nombre de familles. Profondeur = nombre de produits dans une famille. Longueur = nombre total de produits." },
+        { q: "Un client commande en ligne, retire en magasin et retrouve partout le même compte. La distribution est ___.", a: "omnicanale", w: ["monocanale", "sélective", "indirecte"], e: "En omnicanal, les canaux sont reliés entre eux. En multicanal, ils coexistent sans être forcément connectés." },
+        { q: "L’emballage et le nom de marque relèvent de la dimension ___ du produit.", a: "d’image", w: ["fonctionnelle", "tarifaire", "logistique"], e: "Le cours distingue les dimensions matérielle (technique), fonctionnelle (usage) et d’image." },
+        { q: "Une marque de luxe brade ses produits en hypermarché. Son mix manque surtout de ___.", a: "cohérence", w: ["profondeur", "concurrence", "saisonnalité"], e: "Le prix et la distribution contredisent le positionnement haut de gamme." },
+        { q: "Pendant la phase de ___, les ventes atteignent leur niveau maximal et se stabilisent.", a: "maturité", w: ["lancement", "croissance", "déclin"], e: "Le cycle de vie suit quatre phases : lancement, croissance, maturité, déclin." }
       ],
       [
-        { c: "E-commerce", q: "Le commerce électronique est défini par la loi du 21 juin 2004 pour la ___ dans l'économie numérique.", a: ["confiance"], w: ["sécurité", "croissance", "transparence"] },
-        { c: "Achat en ligne", q: "La première caractéristique d'un achat en ligne est l'absence de rencontre ___ entre vendeur et acheteur.", a: ["physique"], w: ["commerciale", "téléphonique", "écrite"] },
-        { c: "RGPD", q: "Le RGPD protège les données ___ des cyberconsommateurs.", a: ["personnelles"], w: ["comptables", "publiques", "anonymes"] },
-        { c: "RGPD en B2B", q: "Une adresse e-mail professionnelle nominative est une donnée ___ au sens du RGPD.", a: ["personnelle"], w: ["publique", "anonyme", "commerciale"] },
-        { c: "Cookies", q: "La CNIL recommande en général de conserver le choix exprimé sur les cookies pendant ___ mois.", a: ["6"], w: ["13", "24", "36"] },
-        { c: "Newsletter", q: "Pour les prospects particuliers, une newsletter commerciale exige en principe un ___.", a: ["opt-in"], w: ["opt-out", "défaut", "tacite reconduction"] },
-        { c: "Compte client", q: "Lors de la création d'un compte client, l'entreprise doit limiter la collecte aux données ___ à la finalité poursuivie.", a: ["nécessaires"], w: ["sensibles", "publiques", "gratuites"] },
-        { c: "CGV", q: "Lorsqu’elles sont portées à la connaissance de l’acheteur et acceptées, les CGV ont une valeur ___.", a: ["contractuelle"], w: ["indicative", "publicitaire", "morale"] },
-        { c: "Obligation d'information", q: "Avant la commande, le vendeur doit rappeler les caractéristiques ___ des biens ou services.", a: ["essentielles"], w: ["secondaires", "esthétiques", "facultatives"] },
-        { c: "Obligation d'information", q: "Au plus tard au début de la commande, le vendeur indique les moyens de ___ qu'il accepte.", a: ["paiement"], w: ["transport", "production", "recrutement"] }
+        { q: "Le PESTEL analyse ___ de l’entreprise.", a: "le macro-environnement", w: ["les ressources internes", "la gamme de produits", "le portefeuille clients"], e: "Il étudie six familles de facteurs externes que l’entreprise ne contrôle pas." },
+        { q: "La baisse du pouvoir d’achat est un facteur ___.", a: "économique", w: ["politique", "légal", "sociologique"], e: "Inflation, chômage, taux d’intérêt et pouvoir d’achat sont des facteurs économiques." },
+        { q: "Le vieillissement de la population est un facteur ___.", a: "sociologique", w: ["économique", "écologique", "politique"], e: "La démographie, les modes de vie et les valeurs relèvent du S." },
+        { q: "L’obligation de respecter le RGPD est un facteur ___.", a: "légal", w: ["technologique", "politique", "sociologique"], e: "C’est une règle obligatoire. Même si elle concerne le numérique, sa nature est juridique." },
+        { q: "Un plan de subventions annoncé par le gouvernement est un facteur ___.", a: "politique", w: ["écologique", "technologique", "sociologique"], e: "Les orientations et les aides publiques relèvent du P." },
+        { q: "L’arrivée de l’intelligence artificielle dans les services clients est un facteur ___.", a: "technologique", w: ["légal", "politique", "écologique"], e: "Les innovations et le numérique relèvent du T." },
+        { q: "La raréfaction de l’eau est un facteur ___.", a: "écologique", w: ["légal", "sociologique", "technologique"], e: "Climat, ressources naturelles, déchets et pollution relèvent de l’écologique." },
+        { q: "L’ouverture d’un magasin concurrent n’entre pas dans le PESTEL, car elle relève du ___.", a: "micro-environnement", w: ["diagnostic interne", "mix marketing", "marketing opérationnel"], e: "Les concurrents, clients et fournisseurs sont des acteurs proches de l’entreprise." },
+        { q: "Après avoir classé un fait dans le PESTEL, il faut surtout expliquer ___.", a: "son effet sur l’entreprise", w: ["l’histoire de l’entreprise", "le prix de chaque produit", "le parcours du dirigeant"], e: "La suite fait → lettre → effet → opportunité ou menace transforme une liste en analyse." },
+        { q: "Pour un magasin bio, « les consommateurs mangent plus sainement » est une ___.", a: "opportunité", w: ["menace", "force", "faiblesse"], e: "C’est une tendance externe et favorable. Une force viendrait de l’entreprise elle-même." }
       ],
       [
-        { c: "Double-clic", q: "Avant de confirmer, le client vérifie sa commande et peut ___ ses erreurs.", a: ["corriger"], w: ["archiver", "publier", "ignorer"] },
-        { c: "Double-clic", q: "Le second clic permet au client de ___ définitivement sa commande.", a: ["confirmer"], w: ["annuler", "imprimer", "partager"] },
-        { c: "Accusé de réception", q: "Une fois la commande validée, le cybermarchand doit accuser ___ sans délai injustifié et par voie électronique.", a: ["réception"], w: ["rejet", "lecture", "livraison"] },
-        { c: "Archivage", q: "Le contrat électronique conclu avec un consommateur doit être archivé lorsqu’il porte sur une somme égale ou supérieure à ___ €.", a: ["120"], w: ["50", "500", "1 000"] },
-        { c: "Archivage", q: "Le délai légal de conservation du contrat électronique archivé est de ___ ans.", a: ["10"], w: ["5", "2", "30"] },
-        { c: "Archivage", q: "Des CGV qui prévoient un archivage de seulement 5 ans ne sont pas ___ à la loi.", a: ["conformes"], w: ["supérieures", "opposables", "antérieures"] },
-        { c: "Rétractation", q: "Pour un bien acheté en ligne, le consommateur dispose en principe de ___ jours pour se rétracter à partir du lendemain de la réception.", a: ["14"], w: ["7", "30", "3"] },
-        { c: "Rétractation", q: "Après avoir notifié sa rétractation, l'acheteur a encore 14 jours pour ___ le bien.", a: ["retourner"], w: ["revendre", "payer", "réparer"] },
-        { c: "Frais de retour", q: "Dans le cas Mademoiselle bio étudié, les frais de retour sont pris en charge par le ___.", a: ["vendeur"], w: ["client", "transporteur", "fabricant"] },
-        { c: "Autres contrats", q: "Comme l’achat en ligne, la vente à ___ ouvre en principe droit à un délai de rétractation.", a: ["domicile"], w: ["emporter", "l'export", "crédit-bail"] }
+        { q: "Dans SWOT, les éléments internes sont les ___.", a: "forces et faiblesses", w: ["forces et opportunités", "opportunités et menaces", "faiblesses et menaces"], e: "Forces et faiblesses viennent de l’entreprise. Opportunités et menaces viennent de son environnement." },
+        { q: "La lettre T de SWOT signifie ___.", a: "Threats", w: ["Targets", "Trends", "Technology"], e: "Threats signifie menaces. Les autres lettres : Strengths, Weaknesses, Opportunities." },
+        { q: "Un concurrent baisse fortement ses prix. Pour l’entreprise, c’est une ___.", a: "menace", w: ["faiblesse", "force", "opportunité"], e: "Le fait est externe et défavorable. Une faiblesse serait interne." },
+        { q: "Une équipe commerciale très expérimentée est une ___.", a: "force", w: ["opportunité", "menace", "faiblesse"], e: "Le personnel est une ressource interne, ici favorable." },
+        { q: "Un site internet lent et mal référencé est une ___.", a: "faiblesse", w: ["menace", "opportunité", "force"], e: "Le site appartient à l’entreprise, qui peut agir dessus : c’est un point interne défavorable." },
+        { q: "« Lancer une boutique en ligne » n’est pas une opportunité, mais une ___.", a: "action à décider", w: ["menace externe", "tendance du marché", "contrainte légale"], e: "L’opportunité serait le fait extérieur, par exemple la progression des achats en ligne." },
+        { q: "Pour savoir si un élément est interne, je me demande si l’entreprise peut ___.", a: "agir directement dessus", w: ["le trouver dans la presse", "le chiffrer en euros", "le vendre à ses clients"], e: "Si elle le maîtrise, il est interne. Si elle le subit, il est externe." },
+        { q: "Utiliser sa bonne réputation pour profiter d’une demande en hausse croise une force et une ___.", a: "opportunité", w: ["faiblesse", "menace", "segmentation"], e: "La réputation est interne et favorable ; la demande en hausse est externe et favorable." },
+        { q: "Avoir choisi de dépendre d’un seul fournisseur est une ___.", a: "faiblesse", w: ["opportunité", "force", "tendance"], e: "L’entreprise peut diversifier ses achats : la dépendance est interne. Une hausse des prix du fournisseur serait une menace." },
+        { q: "Une matrice SWOT doit se terminer par ___.", a: "une synthèse et des priorités", w: ["un bon de commande signé", "un nouveau PESTEL complet", "la liste de tous les salariés"], e: "Le SWOT sert à décider. Sans conclusion, le diagnostic est incomplet." }
       ],
       [
-        { c: "Prestations numériques", q: "Les contrats de prestation de services numériques étudiés ici sont conclus entre ___.", a: ["professionnels"], w: ["particuliers", "consommateurs", "administrations"] },
-        { c: "Contrat OVH", q: "OVH fournit à son client une prestation d'___ de site web.", a: ["hébergement"], w: ["impression", "traduction", "rédaction"] },
-        { c: "Clause protectrice", q: "La clause précisant qu'OVH ne participe pas à la conception du site protège l'___.", a: ["hébergeur"], w: ["internaute", "consommateur", "administrateur"] },
-        { c: "Obligations du client", q: "Le client d'OVH s'engage à ne pas héberger de sites racistes ou ___.", a: ["illégaux"], w: ["payants", "professionnels", "étrangers"] },
-        { c: "Obligations du client", q: "Le client garantit qu'il est titulaire des droits de propriété ___ sur les contenus hébergés.", a: ["intellectuelle"], w: ["foncière", "immobilière", "collective"] },
-        { c: "Réversibilité", q: "La clause de ___ permet au client de reprendre la fonction externalisée ou de la confier à un autre prestataire.", a: ["réversibilité"], w: ["confidentialité", "exclusivité", "non-concurrence"] },
-        { c: "Réversibilité", q: "La clause de réversibilité peut prévoir une ___ du prestataire pour faciliter le transfert.", a: ["assistance"], w: ["indemnité", "caution", "remise"] },
-        { c: "CGS d'OVH", q: "Dans les CGS d’OVH étudiées, l’arrêt des services entraîne la ___ des contenus du client.", a: ["suppression"], w: ["sauvegarde", "duplication", "publication"] },
-        { c: "Contrat QuiDitMiam!", q: "Le contrat entre GOA SOFT et Régal et Saveurs porte sur la location et la ___ d'une application mobile.", a: ["maintenance"], w: ["vente", "traduction", "publicité"] },
-        { c: "Article 8", q: "L'article 8 impose aux deux parties une obligation de secret et de ___.", a: ["confidentialité"], w: ["réversibilité", "rétractation", "exclusivité"] }
+        { q: "Pour étudier l’inflation et les nouvelles lois, j’utilise ___.", a: "le PESTEL", w: ["les 5P", "le cycle de vie", "la segmentation"], e: "Ce sont deux facteurs du macro-environnement : économique et légal." },
+        { q: "Pour résumer les points internes et externes dans un seul tableau, j’utilise ___.", a: "le SWOT", w: ["le PESTEL", "le mix marketing", "le plan de gamme"], e: "Le SWOT est le seul des trois outils à réunir diagnostic interne et externe." },
+        { q: "Pour décider du prix et des canaux de vente, je travaille sur ___.", a: "le mix marketing", w: ["le PESTEL", "le SWOT", "le macro-environnement"], e: "Price et Place font partie des 5P." },
+        { q: "Les résultats du PESTEL alimentent les cases ___ du SWOT.", a: "opportunités et menaces", w: ["forces et faiblesses", "forces et opportunités", "faiblesses et menaces"], e: "Le PESTEL est externe. Ses résultats vont donc dans les deux cases externes." },
+        { q: "Dans la démarche marketing, le diagnostic se fait ___ le mix marketing.", a: "avant", w: ["après", "sans", "pendant"], e: "Diagnostic → segmentation → ciblage → positionnement → mix marketing." },
+        { q: "« Nos clients nous notent 4,9/5 » se place dans ___.", a: "les forces du SWOT", w: ["le S du PESTEL", "les opportunités du SWOT", "le T du PESTEL"], e: "La satisfaction obtenue est un résultat propre à l’entreprise : elle est interne et favorable." },
+        { q: "« Les Français achètent plus de seconde main » se place dans ___.", a: "le S du PESTEL", w: ["le L du PESTEL", "les forces du SWOT", "le P de Price"], e: "C’est une habitude de consommation, donc un facteur sociologique externe." },
+        { q: "Une entreprise a une faible notoriété. Le P à travailler en priorité est ___.", a: "Promotion", w: ["Price", "Product", "Place"], e: "La notoriété se développe d’abord par la communication." },
+        { q: "Avant de construire le mix, il faut segmenter, cibler, puis ___.", a: "positionner", w: ["livrer", "facturer", "fidéliser"], e: "Le positionnement est l’image voulue dans l’esprit du client. Les 5P doivent ensuite la concrétiser." },
+        { q: "Une consigne demande de « proposer » une action. Il faut donner l’action et ___.", a: "la justifier avec le cas", w: ["recopier toute l’annexe", "citer uniquement une définition", "raconter l’histoire du secteur"], e: "Une proposition sans justification tirée du contexte reste trop générale." }
+      ],
+      [
+        { q: "La méthode RCC sert à ___.", a: "traiter une objection", w: ["analyser le macro-environnement", "segmenter le marché", "calculer une marge"], e: "Elle aide à comprendre puis à lever un frein exprimé par le client, sans le braquer." },
+        { q: "RCC signifie Reformuler, Creuser, ___.", a: "Convaincre", w: ["Commander", "Comparer", "Communiquer"], e: "On ajoute ensuite une vérification : contrôler que l’objection est levée." },
+        { q: "Face à une objection, il faut éviter de commencer par ___.", a: "un contre-argument", w: ["une écoute attentive", "une reformulation", "un accueil bienveillant"], e: "Contredire tout de suite crée un conflit. On accueille et on reformule d’abord." },
+        { q: "« Si je comprends bien, vous cherchez un produit qui dure » est une phrase pour ___.", a: "reformuler", w: ["creuser", "convaincre", "contrôler"], e: "Le vendeur redit la remarque avec ses mots et la transforme en besoin." },
+        { q: "« Qu’est-ce qui vous fait dire que c’est trop cher ? » est une phrase pour ___.", a: "creuser", w: ["convaincre", "contrôler", "reformuler"], e: "La question ouverte permet de trouver l’origine exacte du blocage." },
+        { q: "« Est-ce que cela répond à votre inquiétude ? » est une phrase pour ___.", a: "contrôler", w: ["creuser", "reformuler", "convaincre"], e: "On vérifie que l’objection est levée avant de poursuivre ou de conclure." },
+        { q: "Pour creuser, on utilise surtout des questions ___.", a: "ouvertes", w: ["fermées", "alternatives", "pièges"], e: "Elles laissent le client s’exprimer et révèlent le frein réel." },
+        { q: "Dans la méthode CAP, le P signifie ___.", a: "Preuve", w: ["Prix", "Promotion", "Prospect"], e: "CAP = Caractéristique, Avantage, Preuve. Elle aide à construire l’argument au moment de convaincre." },
+        { q: "Quand on convainc, l’argument doit répondre ___.", a: "au frein identifié", w: ["à toutes les objections possibles", "aux attentes du vendeur", "au catalogue complet"], e: "Un argument ciblé est plus efficace qu’une longue liste d’avantages." },
+        { q: "Un client invoque une fausse raison pour marchander. Son objection est ___.", a: "un prétexte", w: ["une objection fondée", "un signal d’achat certain", "un malentendu technique"], e: "Creuser permet de distinguer le prétexte de l’objection fondée ou du malentendu." }
       ]
     ];
+    const quizNames = ["Le mix marketing", "Le PESTEL", "Le SWOT", "Choisir le bon outil", "La méthode RCC"];
+    quizGroups.forEach((group, index) => group.forEach(item => { item.c = quizNames[index]; }));
+    quizGroups.push(quizGroups.flat());
 
     const $ = id => document.getElementById(id);
-
-    function shuffle(items) {
-      const copy = [...items];
+    const pages = [...document.querySelectorAll("template[data-title]")];
+    const livesBox = document.querySelector(".lives");
+    const shuffle = list => {
+      const copy = [...list];
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
+    };
+
+    let deck = [], currentQuiz = 0, current = 0, lives = 3, score = 0, locked = false, currentPage = 0;
+    let lastButton = null;
+
+    function showOnly(view) {
+      $("quizMenu").classList.toggle("show", view === "menu");
+      $("courseView").hidden = view !== "page";
+      $("quiz").hidden = view !== "quiz";
+      $("endScreen").classList.toggle("show", view === "end");
+      livesBox.hidden = view !== "quiz";
+      if (view === "menu" || view === "page") $("progress").style.width = "0";
     }
 
-    let deck = [];
-    let currentQuiz = 0;
-    let current = 0;
-    let lives = 3;
-    let score = 0;
-
-    function showScreen(id) {
-      for (const screen of ["quizMenu", "quiz", "endScreen"]) {
-        $(screen).hidden = screen !== id;
-      }
+    function openPage(index) {
+      if (!pages[index]) return;
+      currentPage = index;
+      lastButton = document.querySelector(`[data-page="${index}"]`);
+      showOnly("page");
+      $("courseTitle").textContent = pages[index].dataset.title;
+      $("courseBody").replaceChildren(pages[index].content.cloneNode(true));
+      $("courseJump").value = String(index);
+      $("previousCourse").disabled = index === 0;
+      $("nextCourse").disabled = index === pages.length - 1;
+      const quiz = pages[index].dataset.quiz;
+      $("startCourseQuiz").hidden = quiz === undefined;
+      if (quiz !== undefined) $("startCourseQuiz").textContent = `Faire le QCM (${quizGroups[quiz].length} questions) →`;
+      $("courseTitle").focus({ preventScroll: true });
+      window.scrollTo(0, 0);
     }
 
     function updateLives() {
-      $("lives").textContent = lives + (lives === 1 ? " vie" : " vies");
+      $("hearts").textContent = ("♥ ".repeat(lives) + "♡ ".repeat(3 - lives)).trim();
+      $("hearts").setAttribute("aria-label", `${lives} vie${lives > 1 ? "s" : ""} restante${lives > 1 ? "s" : ""}`);
     }
 
-    function focusInQuiz(id) {
-      $(id).focus({ preventScroll: true });
-      $("qcm").scrollIntoView({ block: "start" });
-    }
-
-    function startGame(quizIndex) {
-      currentQuiz = quizIndex;
-      deck = shuffle(quizGroups[currentQuiz]);
-      current = 0;
-      lives = 3;
-      score = 0;
-      $("progress").max = deck.length;
+    function startGame(index) {
+      currentQuiz = index;
+      lastButton = document.querySelector(`.quiz-choice[data-quiz="${index}"]`);
+      deck = shuffle(quizGroups[index]);
+      current = 0; lives = 3; score = 0;
+      showOnly("quiz");
       updateLives();
-      showScreen("quiz");
-      if (location.hash !== "#qcm") location.hash = "qcm";
       renderQuestion();
+      window.scrollTo(0, 0);
     }
 
     function renderQuestion() {
+      locked = false;
       const item = deck[current];
-      const [before, after = ""] = item.q.split("___");
-      const blank = document.createElement("span");
-      blank.className = "blank";
-      blank.textContent = "…";
-      blank.setAttribute("aria-label", "mot manquant");
-      $("question").replaceChildren(before, blank, after);
+      $("progress").style.width = `${(current / deck.length) * 100}%`;
       $("category").textContent = item.c;
-      $("counter").textContent = "Question " + (current + 1) + " / " + deck.length;
-      $("progress").value = score;
+      $("counter").textContent = `Question ${current + 1} / ${deck.length}`;
+      const [before, after = ""] = item.q.split("___");
+      $("question").replaceChildren(before, Object.assign(document.createElement("span"), { className: "blank", textContent: "…" }), after);
       $("feedback").textContent = "";
-      $("next").hidden = true;
-      $("qcmAnswers").replaceChildren(...shuffle([item.a[0], ...item.w]).map(label => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "answer-choice";
-        button.textContent = label;
-        button.addEventListener("click", () => checkChoice(button, label === item.a[0]));
+      $("feedback").className = "";
+      $("nextQuestion").hidden = true;
+      $("qcmAnswers").replaceChildren(...shuffle([item.a, ...item.w]).map(label => {
+        const button = Object.assign(document.createElement("button"), { type: "button", className: "answer-choice", textContent: label });
+        button.addEventListener("click", () => checkChoice(button, label));
         return button;
       }));
-      focusInQuiz("question");
+      $("qcmAnswers").querySelector("button").focus({ preventScroll: true });
     }
 
-    function checkChoice(button, correct) {
-      if (button.disabled) return;
-      button.classList.add(correct ? "correct" : "wrong");
-      button.disabled = true;
+    function finishQuestion(message, className, nextLabel) {
+      locked = true;
+      document.querySelectorAll(".answer-choice").forEach(button => {
+        button.disabled = true;
+        if (button.textContent === deck[current].a) button.classList.add("correct");
+      });
+      $("feedback").textContent = message;
+      $("feedback").className = className;
+      $("nextQuestion").textContent = nextLabel;
+      $("nextQuestion").hidden = false;
+      $("nextQuestion").focus();
+    }
 
-      if (correct) {
+    function checkChoice(button, label) {
+      if (locked || button.disabled) return;
+      const item = deck[current];
+      if (label === item.a) {
         score++;
-        $("progress").value = score;
-        $("feedback").textContent = "Bonne réponse !";
-      } else {
-        lives--;
-        updateLives();
-        $("feedback").textContent = lives ? "Essaie une autre réponse." : "La bonne réponse était « " + deck[current].a[0] + " ».";
+        finishQuestion(`Bonne réponse ! ${item.e}`, "good", current + 1 === deck.length ? "Voir le résultat →" : "Question suivante →");
+        return;
       }
-
-      $("feedback").className = correct ? "good" : "bad";
-      if (correct || lives === 0) {
-        for (const choice of $("qcmAnswers").children) {
-          choice.disabled = true;
-          if (choice.textContent === deck[current].a[0]) choice.classList.add("correct");
-        }
-        $("next").textContent = lives === 0 || score === deck.length ? "Voir le résultat" : "Question suivante";
-        $("next").hidden = false;
-        $("next").focus();
+      lives--;
+      button.disabled = true;
+      button.classList.add("wrong");
+      updateLives();
+      if (lives === 0) {
+        finishQuestion(`La réponse attendue était « ${item.a} ». ${item.e}`, "bad", "Voir le résultat →");
       } else {
-        $("qcmAnswers").querySelector("button:not(:disabled)").focus({ preventScroll: true });
+        $("feedback").textContent = `Ce n’est pas ça. Essaie encore : ${lives} vie${lives > 1 ? "s" : ""} restante${lives > 1 ? "s" : ""}.`;
+        $("feedback").className = "bad";
       }
     }
 
-    function endGame() {
-      $("resultTitle").textContent = score === deck.length ? "Quiz réussi !" : "Partie terminée";
-      $("resultText").textContent = score + " / " + deck.length + " bonnes réponses · " + $("lives").textContent;
-      showScreen("endScreen");
-      focusInQuiz("resultTitle");
+    function endGame(won) {
+      showOnly("end");
+      $("progress").style.width = won ? "100%" : `${(current / deck.length) * 100}%`;
+      $("resultIcon").textContent = won ? "🏆" : "📚";
+      $("resultTitle").textContent = won ? "Quiz réussi !" : "Partie terminée";
+      $("resultText").textContent = won
+        ? `Tu as répondu aux ${deck.length} questions avec ${lives} vie${lives > 1 ? "s" : ""} restante${lives > 1 ? "s" : ""}.`
+        : `Tu as trouvé ${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} sur ${deck.length}. Relis le cours, puis réessaie : les questions seront remélangées.`;
+      $("restart").focus();
     }
 
     function showMenu() {
-      showScreen("quizMenu");
-      focusInQuiz("qcm-title");
+      showOnly("menu");
+      if (lastButton) lastButton.focus();
     }
 
-    function updateNavigation() {
-      const anchor = location.hash === "#qcm" ? "#qcm" : "#cours";
-      for (const link of document.querySelectorAll(".nav-inner a")) {
-        if (link.hash === anchor) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      }
-    }
-
-    $("next").addEventListener("click", () => {
-      if (lives === 0 || score === deck.length) endGame();
-      else {
-        current++;
-        renderQuestion();
-      }
+    pages.forEach((page, index) => $("courseJump").add(new Option(page.dataset.title, String(index))));
+    document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => openPage(Number(button.dataset.page))));
+    document.querySelectorAll(".quiz-choice[data-quiz]").forEach(button => button.addEventListener("click", () => startGame(Number(button.dataset.quiz))));
+    $("courseJump").addEventListener("change", event => openPage(Number(event.target.value)));
+    $("previousCourse").addEventListener("click", () => openPage(currentPage - 1));
+    $("nextCourse").addEventListener("click", () => openPage(currentPage + 1));
+    $("startCourseQuiz").addEventListener("click", () => startGame(Number(pages[currentPage].dataset.quiz)));
+    $("nextQuestion").addEventListener("click", () => {
+      if (!locked) return;
+      if (lives === 0) { endGame(false); return; }
+      current++;
+      if (current === deck.length) endGame(true); else renderQuestion();
     });
     $("restart").addEventListener("click", () => startGame(currentQuiz));
-    $("backMenu").addEventListener("click", showMenu);
-    $("quitQuiz").addEventListener("click", showMenu);
-    for (const button of document.querySelectorAll("[data-quiz]")) {
-      button.addEventListener("click", () => startGame(Number(button.dataset.quiz)));
-    }
-    window.addEventListener("hashchange", updateNavigation);
-    updateNavigation();
+    ["backFromCourse", "quitQuiz", "backMenu"].forEach(id => $(id).addEventListener("click", showMenu));
   </script>
 </body>
 </html>
